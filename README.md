@@ -13,7 +13,8 @@ A serving-track entry: a 208 KB patch to SGLang that serves Muse Spark Open (816
 | Extra GPU memory | +0.4 GB over stock (limit 2 GB) |
 | Patch | 20 files, 3,848 added lines, 208 KB (limit 400 KB). Hashes are in [`patch/README.md`](patch/README.md) |
 | Base | SGLang `297e54fd` (v0.5.23), judge image `lmsysorg/sglang:dev-muse-spark-open` |
-| Status | Provisional. The board was private during the track, so our rank is unknown, and final placements come from the organizers' reruns. |
+| Rank | 120 of 356 entrants, by best scored run (organizers' published list, Nov 27 2026) |
+| Status | Provisional. The organizers are still reviewing submissions and haven't announced final standings. |
 
 Labels used in this repo: **m** measured, **d** derived from measurements, **g** guess. Scores and per-load numbers
 come from the judge's result files, trimmed into [`results/runs.json`](results/runs.json).
@@ -84,6 +85,11 @@ Final run, per load (m, judge):
 The "at stock's point" column is the judge's interpolation of our throughput curve at stock's per-user speed. The
 16 and 32 user rows both read 25,790 because that is the top of our measured curve (the 32-user rung).
 
+Where that landed (m, [`results/serving_board.json`](results/serving_board.json)): 120th of 356 entrants on the
+organizers' published list of best runs. The field ran from 0.851x to 4.494x with a median of 1.415x, and
+121 entrants reached 2x or better. The board was private while the track was open, so we only learned this a week
+after it closed.
+
 What the judge reported for the final run:
 
 <img src="assets/terminal.svg" alt="Judge status output for the final run: passed at 2.007x, outputs agree with stock's, +0.4 GB over stock">
@@ -127,7 +133,7 @@ What this estimate does not cover:
 
 - It is one scored run, and the 32-user rung had a single repetition. Our one repeat read (runs D and E, bitwise-equal
   builds) differed by 0.4%.
-- It is provisional until the organizers rerun the top entries on held-out data.
+- It is provisional until the organizers finish their review of submissions.
 - It holds for this workload: long first turns, a 92% prefix-cache hit rate and short answers. A workload with
   short prompts would land elsewhere, because the patch's largest gains are in first-turn prefill.
 - "Tokens" are the judge's throughput tokens. We did not re-derive what the judge counts.
@@ -248,7 +254,7 @@ Launch with the judge's flags (see [`patch/README.md`](patch/README.md)) plus th
 | Path | What is in it |
 |---|---|
 | [`patch/`](patch/) | The scored patch, its sha256 and launch flags |
-| [`results/`](results/) | Trimmed judge results for all nine scored runs, the savings table, kernel-track positions, the overlap audit |
+| [`results/`](results/) | Trimmed judge results for all nine scored runs, the savings table, serving and kernel-track positions, the overlap audit |
 | [`assets/`](assets/) | Charts (light and dark), the animated panels and two short clips |
 | [`scripts/`](scripts/) | `build_results.py` trims the judge files; `make_charts.py` draws every chart from `results/` |
 | [`docs/`](docs/) | Architecture, what failed, provenance, references |

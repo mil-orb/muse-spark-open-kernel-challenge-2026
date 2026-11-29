@@ -1,0 +1,23 @@
+{
+ "board": "serving",
+ "source": "the organizers' published list of each entrant's best scored serving run (m)",
+ "published": "2026-11-27",
+ "read": "2026-11-29",
+ "status": "provisional: the organizers are still reviewing submissions and have not announced final standings",
+ "entrants": 356,
+ "our_run": "3d3873061ec84800",
+ "our_score": 2.007,
+ "our_rank": 120,
+ "our_top_fraction_pct": 33.7,
+ "field": {
+  "best": 4.494,
+  "rank_10": 3.703,
+  "rank_25": 3.219,
+  "rank_50": 2.906,
+  "median": 1.415,
+  "lowest": 0.851,
+  "entrants_at_or_above_2x": 121,
+  "entrants_above_1x": 341
+ },
+ "note": "scores are the three-decimal values on the published list; one entry per entrant"
+}

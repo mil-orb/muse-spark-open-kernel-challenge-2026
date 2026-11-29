@@ -85,7 +85,7 @@ def savings(final: dict) -> dict:
         "geomean_gpu_time_saved_pct": round(100 * (1 - 1 / geo), 1),
         "caveats": [
             "one scored run; 32 users had a single repetition",
-            "provisional until the organizers' held-out reruns",
+            "provisional until the organizers finish their review",
             "holds for the judge workload (74K-token first turns, 13 turns, 220-token outputs, 92% cache hit)",
         ],
     }
